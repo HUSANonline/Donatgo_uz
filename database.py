@@ -107,4 +107,10 @@ def get_packages():
     cursor.execute('INSERT INTO promo_usage (user_id, code) VALUES (?, ?)', (user_id, code))
     conn.commit()
     conn.close()
-    
+
+def add_promo_use(user_id,code)
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute('INSERT INTO promo_usage (user_id, code) VALUES (?, ?)', (user_id, code))
+    conn.commit()
+    conn.close()
