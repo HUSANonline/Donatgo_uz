@@ -11,7 +11,7 @@ from aiohttp import web
 from dotenv import load_dotenv
 
 from config import BOT_TOKEN, ADMIN_IDS, SUPPORT_USERNAME, CHANNEL_USERNAME, WEBAPP_URL, DB_PATH
-from src.database import init_db, get_balance, update_balance, add_order, get_orders, get_user, update_card_info, update_package_price, get_packages, add_promo_use
+from database import init_db, get_balance, update_balance, add_order, get_orders, get_user, update_card_info, update_package_price, get_packages, add_promo_use
 
 load_dotenv()
 
