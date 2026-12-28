@@ -1,6 +1,7 @@
 import sqlite3
 
 def connect_db():
+
     conn = sqlite3.connect('donatgo_uz.db')
     return conn
 
@@ -8,26 +9,26 @@ def init_db():
     conn = connect_db()
     cursor = conn.cursor()
     cursor.execute('''
-        CREATE TABLE IF NOT EXISTS users (
-            user_id INTEGER PRIMARY KEY,
-            username TEXT,
-            balance INTEGER DEFAULT 0
-        )
+    CREATE TABLE IF NOT EXISTS users (
+        user_id INTEGER PRIMARY KEY,
+        username TEXT,
+        balance INTEGER DEFAULT 0
+    )
     ''')
     cursor.execute('''
-        CREATE TABLE IF NOT EXISTS orders (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER,
-            package_id INTEGER,
-            status TEXT,
-            amount INTEGER
-        )
+    CREATE TABLE IF NOT EXISTS orders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        package_id INTEGER,
+        status TEXT,
+        amount INTEGER
+    )
     ''')
     cursor.execute('''
-        CREATE TABLE IF NOT EXISTS settings (
-            key TEXT PRIMARY KEY,
-            value TEXT
-        )
+    CREATE TABLE IF NOT EXISTS settings (
+        key TEXT PRIMARY KEY,
+        value TEXT
+    )
     ''')
     conn.commit()
     conn.close()
@@ -68,7 +69,7 @@ def get_orders(user_id):
     rows = cursor.fetchall()
     conn.close()
     return rows
-    
+
 def update_card_info(card_number, card_holder):
     conn = connect_db()
     cursor = conn.cursor()
@@ -76,7 +77,7 @@ def update_card_info(card_number, card_holder):
     cursor.execute('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ('card_holder', card_holder))
     conn.commit()
     conn.close()
-    
+
 def add_order(user_id, package_id, amount, status='pending'):
     conn = connect_db()
     cursor = conn.cursor()
@@ -90,7 +91,6 @@ def update_package_price(package_id, new_price):
     conn = connect_db()
     cursor = conn.cursor()
     cursor.execute('UPDATE packages SET price = ? WHERE id = ?', (new_price, package_id))
-
     conn.commit()
     conn.close()
 
@@ -102,13 +102,7 @@ def get_packages():
     conn.close()
     return rows
 
-    conn = connect_db()
-    cursor = conn.cursor()
-    cursor.execute('INSERT INTO promo_usage (user_id, code) VALUES (?, ?)', (user_id, code))
-    conn.commit()
-    conn.close()
-
-def add_promo_use(user_id,code)
+def add_promo_use(user_id, code):
     conn = connect_db()
     cursor = conn.cursor()
     cursor.execute('INSERT INTO promo_usage (user_id, code) VALUES (?, ?)', (user_id, code))
