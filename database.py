@@ -85,3 +85,12 @@ def add_order(user_id, package_id, amount, status='pending'):
     order_id = cursor.lastrowid
     conn.close()
     return order_id
+
+def update_package_price(package_id, new_price):
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute('UPDATE packages SET price = ? WHERE id = ?', (new_price, package_id))
+
+    conn.commit()
+    conn.close()
+    
