@@ -101,4 +101,10 @@ def get_packages():
     rows = cursor.fetchall()
     conn.close()
     return rows
+
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute('INSERT INTO promo_usage (user_id, code) VALUES (?, ?)', (user_id, code))
+    conn.commit()
+    conn.close()
     
