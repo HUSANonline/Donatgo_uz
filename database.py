@@ -69,6 +69,14 @@ def get_orders(user_id):
     conn.close()
     return rows
     
+def update_card_info(card_number, card_holder):
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ('card_number', card_number))
+    cursor.execute('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ('card_holder', card_holder))
+    conn.commit()
+    conn.close()
+    
 def add_order(user_id, package_id, amount, status='pending'):
     conn = connect_db()
     cursor = conn.cursor()
