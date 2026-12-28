@@ -10,9 +10,9 @@ from aiogram.types import (
     InlineKeyboardButton,
 )
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "YOUR_BOT_TOKEN")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "8661950429:AAHDaeqzU3KJMAdeiLYuvgX5_FUe48-Y010")
 ADMIN_ID = int(
-    os.getenv("ADMIN_ID", "123456789")
+    os.getenv("ADMIN_ID", "8999549526")
 )  # Replace with your Telegram numeric ID
 
 bot = Bot(token=BOT_TOKEN)
