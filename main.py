@@ -140,7 +140,7 @@ async def main():
     app.add_routes(routes)
     runner = web.AppRunner(app)
     await runner.setup()
-    site = web.TCSite(runner, '0.0.0.0', 8080)
+    site = web.TCPSite(runner, '0.0.0.0', 8080)
     await site.start()
     
     logging.info("Bot and Web App started")
