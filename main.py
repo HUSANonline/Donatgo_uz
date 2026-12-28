@@ -1,6 +1,8 @@
 import asyncio
 import logging
 import os
+import sis
+sys.path.append('.')
 from pathlib import Path
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import CommandStart
