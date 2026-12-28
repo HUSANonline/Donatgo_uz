@@ -1,7 +1,7 @@
 import asyncio
 import logging
 import os
-import sis
+import sys
 sys.path.append('.')
 from pathlib import Path
 from aiogram import Bot, Dispatcher, types
