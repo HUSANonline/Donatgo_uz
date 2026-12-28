@@ -93,4 +93,12 @@ def update_package_price(package_id, new_price):
 
     conn.commit()
     conn.close()
+
+def get_packages():
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute('SELECT id, name, price, image_url FROM packages')
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
     
