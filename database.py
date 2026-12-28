@@ -1,7 +1,6 @@
 import sqlite3
 
 def connect_db():
-    conn =
     conn = sqlite3.connect('donatgo_uz.db')
     return conn
 
