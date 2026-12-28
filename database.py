@@ -61,6 +61,14 @@ def update_balance(user_id, amount):
     conn.commit()
     conn.close()
 
+def get_orders(user_id):
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM orders WHERE user_id = ?', (user_id,))
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
+    
 def add_order(user_id, package_id, amount, status='pending'):
     conn = connect_db()
     cursor = conn.cursor()
